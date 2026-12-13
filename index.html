@@ -101,7 +101,7 @@ body { background: #101016; } #shade { background: linear-gradient(to bottom, rg
 <body>
   <img class="bg" id="bg0" alt="">
   <img class="bg" id="bg1" alt="">
-  <div id="shade"></div><div id="sienna-brand">SIENNA HOME<small>PERSONAL EDITION · 1.1</small><div id="sienna-greeting"></div></div>
+  <div id="shade"></div><div id="sienna-brand">SIENNA HOME<small>PERSONAL EDITION · 1.1.1</small><div id="sienna-greeting"></div></div>
   <div id="top"><div id="weather"></div><div id="clock"></div></div>
   <div id="date"></div>
   <div id="wxcue">OK for 5-day forecast ▾</div>
@@ -707,7 +707,7 @@ document.addEventListener("keydown", function (ev) {
     if (k === 40 || k === 10009 || k === 8 || k === 27) { setTopFocus(false); ev.preventDefault(); return; }
     ev.preventDefault(); return;
   }
-  if (k === 10009 || k === 8 || k === 27) { ev.preventDefault(); if (hasTizen) { try { tizen.application.getCurrentApplication().exit(); } catch (e) { toast("Use the Samsung Home button to leave"); } } else { toast("Exit available on TV"); } return; }
+  if (k === 10009 || k === 8 || k === 27) { ev.preventDefault(); if (window.history.length > 1) { window.history.back(); } else if (hasTizen) { try { tizen.application.getCurrentApplication().exit(); } catch (e) { toast("Use the Samsung Home button to leave"); } } else { toast("Use the Samsung Home button to leave"); } return; }
   if (k === 38) { setTopFocus(true); ev.preventDefault(); return; }
   if (k === 37) setFocus(focus - 1);
   else if (k === 39) setFocus(focus + 1);
