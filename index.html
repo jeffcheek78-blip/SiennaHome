@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="el">
+<html lang="en">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=1920, initial-scale=1" />
-<title>Home</title>
+<title>Sienna Home</title>
 <style>
   * { box-sizing: border-box; }
   html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #1b2430; color: #fff;
@@ -96,29 +96,29 @@
   #diag { position: absolute; inset: 0; background: rgba(8,8,10,.94); display: none; padding: 70px 96px;
     font: 22px/1.5 Menlo, Consolas, monospace; white-space: pre-wrap; overflow: hidden; }
   #diag.on { display: block; }
-</style>
+body { background: #101016; } #shade { background: linear-gradient(to bottom, rgba(12,8,14,.58), transparent 38%, rgba(15,5,12,.22) 60%, rgba(8,8,12,.88)); } #top.sel { border-color: #ce274b; } #sienna-brand { position:absolute; top:54px; left:96px; color:#fff; font-size:23px; letter-spacing:7px; font-weight:600; text-shadow:0 2px 12px #000; pointer-events:none; } #sienna-brand small { display:block; color:#f0a0b1; font-size:14px; letter-spacing:3px; margin-top:8px; } </style>
 </head>
 <body>
   <img class="bg" id="bg0" alt="">
   <img class="bg" id="bg1" alt="">
-  <div id="shade"></div>
+  <div id="shade"></div><div id="sienna-brand">SIENNA HOME<small>PERSONAL EDITION · 1.0</small></div>
   <div id="top"><div id="weather"></div><div id="clock"></div></div>
   <div id="date"></div>
-  <div id="wxcue">OK για πρόγνωση 5 ημερών ▾</div>
+  <div id="wxcue">OK for 5-day forecast ▾</div>
   <div id="forecast"></div>
   <div id="title"><div class="k" id="kick"></div><div class="t" id="name"></div></div>
   <div id="dock"><div id="track"></div></div>
-  <div id="hint"><b></b>Κόκκινο κουμπί: εφαρμογές και ρυθμίσεις</div>
-  <div id="testhint">Δοκιμή στον υπολογιστή: σύρε εδώ μια εικόνα εικονιδίου ή κάνε επικόλληση (Ctrl+V)</div>
+  <div id="hint"><b></b>Red button: apps and settings</div>
+  <div id="testhint">PC preview: drag an icon image here or paste (Ctrl+V)</div>
   <div id="toast"></div>
   <div id="picker">
-    <h1>Ρυθμίσεις</h1>
+    <h1>Settings</h1>
     <div id="opts">
-      <div class="opt" id="opt0"><span class="ol">Εικονίδια (OK για αλλαγή)</span><b id="stylename"></b></div>
-      <div class="opt" id="opt1"><span class="ol">Πόλη για τον καιρό (OK για αλλαγή)</span><b id="cityname"></b>
-        <input id="cityinput" type="text" autocomplete="off" placeholder="π.χ. Πάτρα · κενό = αυτόματα"></div>
+      <div class="opt" id="opt0"><span class="ol">Icons (OK to change)</span><b id="stylename"></b></div>
+      <div class="opt" id="opt1"><span class="ol">Weather city (OK to change)</span><b id="cityname"></b>
+        <input id="cityinput" type="text" autocomplete="off" placeholder="e.g. Atlanta · blank = default"></div>
     </div>
-    <p>Εφαρμογές: OK για να προσθέσεις ή να βγάλεις. Η σειρά στην αρχική είναι η σειρά που τις επιλέγεις. Κόκκινο ή Πίσω για αποθήκευση.</p>
+    <p>Apps: OK to add or remove. Selection order determines home screen order. Red or Back to save.</p>
     <div id="grid"></div>
   </div>
   <div id="diag"></div>
@@ -126,8 +126,8 @@
 // ---- settings you can change ----
 // Weather location is found automatically from the internet connection.
 // To force a city, set e.g. FIXED_CITY = { name: "Πάτρα", lat: 38.2466, lon: 21.7346 };
-var FIXED_CITY = null;
-var FALLBACK_CITY = { name: "Αθήνα", lat: 37.9838, lon: 23.7275 };
+var FIXED_CITY = { name: "Athens, Georgia", lat: 33.9519, lon: -83.3576 };
+var FALLBACK_CITY = { name: "Athens, Georgia", lat: 33.9519, lon: -83.3576 };
 var PHOTO_SECONDS = 30;
 // "white" = white logos, "color" = logos in their own colours, "original" = icons as the TV has them (with the box)
 var DEFAULT_ICON_STYLE = "white";
@@ -170,9 +170,9 @@ function loadApps(cb) {
   } catch (e) { cb([]); }
 }
 function appById(id) { for (var i = 0; i < allApps.length; i++) if (allApps[i].id === id) return allApps[i]; return null; }
-function savePinned() { try { localStorage.setItem("home.pinned", JSON.stringify(pinned)); } catch (e) {} }
+function savePinned() { try { localStorage.setItem("siennaHome.pinned", JSON.stringify(pinned)); } catch (e) {} }
 function loadPinned() {
-  try { var s = JSON.parse(localStorage.getItem("home.pinned") || "null"); if (s && s.length) return s; } catch (e) {}
+  try { var s = JSON.parse(localStorage.getItem("siennaHome.pinned") || "null"); if (s && s.length) return s; } catch (e) {}
   var ids = [];
   DEFAULT_APPS.forEach(function (re) {
     for (var i = 0; i < allApps.length; i++) {
@@ -189,8 +189,8 @@ function loadPinned() {
 // is detected and removed, so just the logo floats on the photo (white, or in its own colours).
 // If an icon can't be cleaned up (photo backgrounds etc.) a simple drawn symbol is shown instead.
 var STYLES = ["white", "color", "original"];
-var STYLE_NAMES = { white: "λευκά λογότυπα", color: "λογότυπα με τα χρώματά τους", original: "κανονικά εικονίδια (με το κουτί)" };
-var iconStyle = (function () { try { var v = localStorage.getItem("home.iconStyle"); if (STYLES.indexOf(v) >= 0) return v; } catch (e) {} return DEFAULT_ICON_STYLE; })();
+var STYLE_NAMES = { white: "White logos", color: "Color logos", original: "Original icons" };
+var iconStyle = (function () { try { var v = localStorage.getItem("siennaHome.iconStyle"); if (STYLES.indexOf(v) >= 0) return v; } catch (e) {} return DEFAULT_ICON_STYLE; })();
 
 var GLYPHS = {
   film: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/>',
@@ -485,7 +485,7 @@ function loadIcon(app) {
   function attempt(u) {
     var img = new Image();
     if (urls[u].cors) img.crossOrigin = "anonymous";
-    img.onload = function () { st.status = "ok"; st.img = img; st.url = urls[u].url; st.via = urls[u].cors ? "βοηθός" : "απευθείας"; refreshIcon(app); };
+    img.onload = function () { st.status = "ok"; st.img = img; st.url = urls[u].url; st.via = urls[u].cors ? "helper" : "direct"; refreshIcon(app); };
     img.onerror = function () {
       tries++;
       if (u === 0 && tries < 6) { setTimeout(function () { attempt(0); }, 1500); return; } // helper may still be starting
@@ -514,13 +514,13 @@ function refreshIcon(app) {
 }
 function setIconStyle(next) {
   iconStyle = next;
-  try { localStorage.setItem("home.iconStyle", iconStyle); } catch (e) {}
+  try { localStorage.setItem("siennaHome.iconStyle", iconStyle); } catch (e) {}
 }
 
 // ---------- dock ----------
 function buildDock() {
   items = pinned.map(appById).filter(Boolean);
-  items.push({ id: "__add", name: "Προσθήκη", add: true });
+  items.push({ id: "__add", name: "Add", add: true });
   if (focus >= items.length) focus = items.length - 1;
   var dock = $("track"); dock.innerHTML = "";
   items.forEach(function (app) {
@@ -546,13 +546,13 @@ function setFocus(i) {
     $("track").style.transform = "translateX(" + (-scrollX) + "px)";
   }
   var app = items[focus];
-  $("kick").textContent = app.add ? "Ρυθμίσεις" : "Άνοιγμα";
-  $("name").textContent = app.add ? "Επίλεξε εφαρμογές" : app.name;
+  $("kick").textContent = app.add ? "Settings" : "Open";
+  $("name").textContent = app.add ? "Choose apps" : app.name;
 }
 function launch(app) {
   if (app.add) { openPicker(); return; }
-  if (!hasTizen) { toast("Άνοιγμα " + app.name + " (προεπισκόπηση)"); return; }
-  toast("Άνοιγμα " + app.name + "…");
+  if (!hasTizen) { toast("Open " + app.name + " (preview)"); return; }
+  toast("Open " + app.name + "…");
   try {
     tizen.application.launch(app.id, function () {}, function () { launchControl(app); });
   } catch (e) { launchControl(app); }
@@ -560,8 +560,8 @@ function launch(app) {
 function launchControl(app) {
   try {
     var c = new tizen.ApplicationControl("http://tizen.org/appcontrol/operation/default");
-    tizen.application.launchAppControl(c, app.id, function () {}, function () { toast("Δεν άνοιξε: " + app.name); });
-  } catch (e) { toast("Δεν άνοιξε: " + app.name); }
+    tizen.application.launchAppControl(c, app.id, function () {}, function () { toast("Could not open: " + app.name); });
+  } catch (e) { toast("Could not open: " + app.name); }
 }
 
 // ---------- picker ----------
@@ -570,7 +570,7 @@ function closePicker() { mode = "dock"; $("picker").classList.remove("on"); save
 function renderPicker() {
   $("stylename").textContent = STYLE_NAMES[iconStyle];
   var chosen = savedCity();
-  $("cityname").textContent = chosen ? chosen.name : "Αυτόματα" + (currentCity && currentCity.name ? " · " + currentCity.name : "");
+  $("cityname").textContent = chosen ? chosen.name : "Default" + (currentCity && currentCity.name ? " · " + currentCity.name : "");
   $("opt0").classList.toggle("focus", pzone === "opts" && ofocus === 0);
   $("opt1").classList.toggle("focus", pzone === "opts" && ofocus === 1);
   var g = $("grid"); g.innerHTML = "";
@@ -591,7 +591,7 @@ function togglePick(i) {
 }
 
 // ---------- city for the weather ----------
-function savedCity() { try { return JSON.parse(localStorage.getItem("home.city") || "null"); } catch (e) { return null; } }
+function savedCity() { try { return JSON.parse(localStorage.getItem("siennaHome.city") || "null"); } catch (e) { return null; } }
 function startCityEdit() {
   mode = "city";
   var box = $("opt1"), inp = $("cityinput");
@@ -607,23 +607,23 @@ function endCityEdit(save) {
   mode = "picker";
   if (!save) { renderPicker(); return; }
   if (!q) {
-    try { localStorage.removeItem("home.city"); localStorage.removeItem("home.loc"); } catch (e) {}
+    try { localStorage.removeItem("siennaHome.city"); localStorage.removeItem("siennaHome.loc"); } catch (e) {}
     currentCity = null;
-    toast("Πόλη: αυτόματα");
+    toast("City: default");
     loadWeather(); renderPicker(); return;
   }
-  toast("Αναζήτηση: " + q + "…");
+  toast("Searching: " + q + "…");
   fetch("https://geocoding-api.open-meteo.com/v1/search?count=1&language=el&format=json&name=" + encodeURIComponent(q))
     .then(function (r) { return r.json(); })
     .then(function (j) {
       var r0 = j.results && j.results[0];
-      if (!r0) { toast("Δεν βρέθηκε: " + q); return; }
+      if (!r0) { toast("Not found: " + q); return; }
       var city = { name: r0.name, lat: r0.latitude, lon: r0.longitude };
-      try { localStorage.setItem("home.city", JSON.stringify(city)); } catch (e) {}
-      toast("Πόλη: " + city.name + (r0.country ? ", " + r0.country : ""));
+      try { localStorage.setItem("siennaHome.city", JSON.stringify(city)); } catch (e) {}
+      toast("City: " + city.name + (r0.country ? ", " + r0.country : ""));
       loadWeather(); renderPicker();
     })
-    .catch(function () { toast("Δεν υπάρχει σύνδεση για την αναζήτηση"); });
+    .catch(function () { toast("Search connection unavailable"); });
 }
 
 // ---------- check screen (green button) ----------
@@ -632,32 +632,32 @@ function openDiag() {
   var box = $("diag");
   box.classList.add("on");
   function render(helper) {
-    var lines = ["Έλεγχος (πράσινο ή Πίσω για κλείσιμο)", "",
-      "TV API: " + (hasTizen ? "ναι" : "όχι"),
-      "Εφαρμογές που βρέθηκαν: " + allApps.length,
-      "Βοηθός εικονιδίων: " + helper,
-      "Στυλ εικονιδίων: " + STYLE_NAMES[iconStyle],
-      "Καιρός για: " + (currentCity ? currentCity.name + (savedCity() ? " (επιλογή σου)" : " (αυτόματα)") : "-"), ""];
+    var lines = ["Diagnostics (Green or Back to close)", "",
+      "TV API: " + (hasTizen ? "yes" : "no"),
+      "Apps found: " + allApps.length,
+      "Icon helper: " + helper,
+      "Icon style: " + STYLE_NAMES[iconStyle],
+      "Weather for: " + (currentCity ? currentCity.name + (savedCity() ? " (your selection)" : " (default)") : "-"), ""];
     items.forEach(function (a) {
       if (a.add) return;
       var st = iconState[a.id] || {};
-      var shown = st.status !== "ok" ? "[σύμβολο]  " : iconStyle === "original" ? "[κανονικό] " :
-        (st.proc && st.proc[iconStyle]) ? "[λογότυπο] " : "[σύμβολο]  ";
-      var why = st.status === "loading" ? "φορτώνει" : st.status !== "ok" ? "δεν φόρτωσε" :
-        (iconStyle !== "original" && !(st.proc && st.proc[iconStyle])) ? "φορτώθηκε, αλλά το φόντο δεν αφαιρέθηκε" : "ok (" + st.via + ")";
+      var shown = st.status !== "ok" ? "[symbol]  " : iconStyle === "original" ? "[original] " :
+        (st.proc && st.proc[iconStyle]) ? "[logo] " : "[symbol]  ";
+      var why = st.status === "loading" ? "loading" : st.status !== "ok" ? "failed to load" :
+        (iconStyle !== "original" && !(st.proc && st.proc[iconStyle])) ? "loaded, but background removal failed" : "ok (" + st.via + ")";
       lines.push(shown + a.name + "  ·  " + a.id + "  ·  " + why);
-      lines.push("            " + (a.icon || "(χωρίς διαδρομή εικονιδίου)"));
+      lines.push("            " + (a.icon || "(no icon path)"));
     });
     box.textContent = lines.join("\n");
   }
-  render("έλεγχος…");
+  render("checking…");
   var done = false;
-  setTimeout(function () { if (!done) { done = true; render("δεν απαντά"); } }, 3000);
+  setTimeout(function () { if (!done) { done = true; render("not responding"); } }, 3000);
   try {
     fetch("http://127.0.0.1:47811/ping").then(function (r) { return r.text(); })
-      .then(function (t) { if (!done) { done = true; render(t === "ok" ? "λειτουργεί" : "δεν απαντά"); } })
-      .catch(function () { if (!done) { done = true; render("δεν απαντά"); } });
-  } catch (e) { done = true; render("δεν απαντά"); }
+      .then(function (t) { if (!done) { done = true; render(t === "ok" ? "working" : "not responding"); } })
+      .catch(function () { if (!done) { done = true; render("not responding"); } });
+  } catch (e) { done = true; render("not responding"); }
 }
 function closeDiag() { mode = "dock"; $("diag").classList.remove("on"); }
 
@@ -723,9 +723,9 @@ document.addEventListener("keydown", function (ev) {
 // ---------- clock, weather ----------
 function tick() {
   var d = new Date();
-  $("clock").textContent = ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2);
+  $("clock").textContent = (d.getHours() % 12 || 12) + ":" + ("0" + d.getMinutes()).slice(-2) + (d.getHours() < 12 ? " AM" : " PM");
   var city = $("date").getAttribute("data-city"), txt;
-  try { txt = d.toLocaleDateString("el-GR", { weekday: "long", day: "numeric", month: "long" }); }
+  try { txt = d.toLocaleDateString("en-US", { weekday: "long", day: "numeric", month: "long" }); }
   catch (e) { txt = d.toDateString(); }
   $("date").textContent = txt + (city ? " · " + city : "");
 }
@@ -749,10 +749,10 @@ function findLocation(cb) {
   if (chosen) { cb(chosen); return; }
   if (FIXED_CITY) { cb(FIXED_CITY); return; }
   try {
-    var c = JSON.parse(localStorage.getItem("home.loc") || "null");
+    var c = JSON.parse(localStorage.getItem("siennaHome.loc") || "null");
     if (c && Date.now() - c.t < 24 * 3600 * 1000) { cb(c); return; }
   } catch (e) {}
-  function save(loc) { loc.t = Date.now(); try { localStorage.setItem("home.loc", JSON.stringify(loc)); } catch (e) {} cb(loc); }
+  function save(loc) { loc.t = Date.now(); try { localStorage.setItem("siennaHome.loc", JSON.stringify(loc)); } catch (e) {} cb(loc); }
   fetch("https://get.geojs.io/v1/ip/geo.json").then(function (r) { return r.json(); }).then(function (j) {
     if (!j.latitude) throw 0; save({ name: j.city, lat: +j.latitude, lon: +j.longitude });
   }).catch(function () {
@@ -762,12 +762,12 @@ function findLocation(cb) {
   });
 }
 var WX_TEXT = {
-  0: "Αίθριος", 1: "Λίγα σύννεφα", 2: "Αραιή συννεφιά", 3: "Συννεφιά",
-  45: "Ομίχλη", 48: "Ομίχλη", 51: "Ψιχάλα", 53: "Ψιχάλα", 55: "Ψιχάλα",
-  61: "Βροχή", 63: "Βροχή", 65: "Δυνατή βροχή", 66: "Παγωμένη βροχή", 67: "Παγωμένη βροχή",
-  71: "Χιόνι", 73: "Χιόνι", 75: "Δυνατό χιόνι", 77: "Χιονόνερο",
-  80: "Μπόρες", 81: "Μπόρες", 82: "Δυνατές μπόρες", 85: "Χιονομπόρες", 86: "Χιονομπόρες",
-  95: "Καταιγίδα", 96: "Καταιγίδα με χαλάζι", 99: "Καταιγίδα με χαλάζι"
+  0: "Clear", 1: "Mostly clear", 2: "Partly cloudy", 3: "Cloudy",
+  45: "Fog", 48: "Fog", 51: "Drizzle", 53: "Drizzle", 55: "Drizzle",
+  61: "Rain", 63: "Rain", 65: "Heavy rain", 66: "Freezing rain", 67: "Freezing rain",
+  71: "Χιόνι", 73: "Χιόνι", 75: "Heavy snow", 77: "Sleet",
+  80: "Showers", 81: "Showers", 82: "Heavy showers", 85: "Snow showers", 86: "Snow showers",
+  95: "Thunderstorm", 96: "Thunderstorm with hail", 99: "Thunderstorm with hail"
 };
 function wxText(code) { return WX_TEXT[code] || ""; }
 var weatherDaily = null;
@@ -775,10 +775,10 @@ function loadWeather() { findLocation(function (city) {
   currentCity = city;
   if (mode === "picker") renderPicker();
   var url = "https://api.open-meteo.com/v1/forecast?latitude=" + city.lat + "&longitude=" + city.lon +
-    "&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min&forecast_days=5&timezone=auto";
+    "&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min&forecast_days=5&temperature_unit=fahrenheit&timezone=auto";
   fetch(url).then(function (r) { return r.json(); }).then(function (j) {
     var c = j.current; if (!c) return;
-    $("weather").innerHTML = iconFor(c.weather_code) + "<span>" + Math.round(c.temperature_2m) + "°</span>";
+    $("weather").innerHTML = iconFor(c.weather_code) + "<span>" + Math.round(c.temperature_2m) + "°F</span>";
     $("date").setAttribute("data-city", city.name || "");
     weatherDaily = j.daily || null;
     tick();
@@ -800,24 +800,24 @@ function setTopFocus(on) {
 }
 function renderForecast() {
   var box = $("forecast");
-  var title = currentCity && currentCity.name ? currentCity.name : "Καιρός";
+  var title = currentCity && currentCity.name ? currentCity.name : "Weather";
   if (!weatherDaily || !weatherDaily.time) {
-    box.innerHTML = '<h1>' + title + '</h1><p class="sub">Φόρτωση πρόγνωσης…</p>';
+    box.innerHTML = '<h1>' + title + '</h1><p class="sub">Loading forecast…</p>';
     return;
   }
-  var days = ["Κυρ", "Δευ", "Τρί", "Τετ", "Πέμ", "Παρ", "Σάβ"];
-  var html = '<h1>' + title + '</h1><p class="sub">Οι επόμενες μέρες</p><div id="fdays">';
+  var days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  var html = '<h1>' + title + '</h1><p class="sub">Upcoming days</p><div id="fdays">';
   for (var i = 0; i < weatherDaily.time.length; i++) {
     var d = new Date(weatherDaily.time[i] + "T12:00:00");
-    var name = i === 0 ? "Σήμερα" : days[d.getDay()] + " " + d.getDate() + "/" + (d.getMonth() + 1);
+    var name = i === 0 ? "Today" : days[d.getDay()] + " " + (d.getMonth() + 1) + "/" + d.getDate();
     html += '<div class="fday' + (i === 0 ? " today" : "") + '">' +
       '<div class="dname">' + name + '</div>' +
       iconFor(weatherDaily.weather_code[i]) +
-      '<div class="hi">' + Math.round(weatherDaily.temperature_2m_max[i]) + '°</div>' +
-      '<div class="lo">' + Math.round(weatherDaily.temperature_2m_min[i]) + '°</div>' +
+      '<div class="hi">' + Math.round(weatherDaily.temperature_2m_max[i]) + '°F</div>' +
+      '<div class="lo">' + Math.round(weatherDaily.temperature_2m_min[i]) + '°F</div>' +
       '<div class="desc">' + wxText(weatherDaily.weather_code[i]) + '</div></div>';
   }
-  html += '</div><p class="sub" style="margin-top:40px">Πίσω ή OK για κλείσιμο</p>';
+  html += '</div><p class="sub" style="margin-top:40px">Back or OK to close</p>';
   box.innerHTML = html;
 }
 
@@ -847,15 +847,15 @@ function addTestIcon(file) {
   img.onload = function () {
     dropCount++;
     var id = "test-" + dropCount + "-" + Date.now();
-    var name = file.name && !/^image\.(png|jpe?g)$/i.test(file.name) ? file.name.replace(/\.[^.]+$/, "") : "Δοκιμή " + dropCount;
+    var name = file.name && !/^image\.(png|jpe?g)$/i.test(file.name) ? file.name.replace(/\.[^.]+$/, "") : "Test " + dropCount;
     allApps.push({ id: id, name: name, test: true });
-    iconState[id] = { status: "ok", img: img, url: url, via: "δοκιμή", proc: {} };
+    iconState[id] = { status: "ok", img: img, url: url, via: "test", proc: {} };
     pinned.unshift(id);
     focus = 0; scrollX = 0;
     buildDock();
-    toast("Προστέθηκε: " + name);
+    toast("Added: " + name);
   };
-  img.onerror = function () { toast("Δεν διαβάστηκε η εικόνα"); };
+  img.onerror = function () { toast("Could not read image"); };
   img.src = url;
 }
 document.addEventListener("dragover", function (e) { e.preventDefault(); });
@@ -880,7 +880,7 @@ loadApps(function (list) {
   allApps = list;
   pinned = loadPinned().filter(function (id) { return appById(id); });
   buildDock();
-  if (hasTizen && !allApps.length) toast("Δεν βρέθηκαν εφαρμογές");
+  if (hasTizen && !allApps.length) toast("No apps found");
 });
 </script>
 </body>
