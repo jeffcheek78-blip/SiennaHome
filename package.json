@@ -1,9 +1,9 @@
 {
-  "name": "framehome",
-  "version": "0.5.0",
+  "name": "siennahome",
+  "version": "1.0.0",
   "packageType": "app",
-  "appName": "Home",
-  "description": "Apple TV-style home screen for Samsung Tizen TVs, run through TizenBrew.",
+  "appName": "Sienna Home",
+  "description": "Personal US English home screen for Samsung Tizen TVs, based on FrameHome.",
   "appPath": "index.html",
   "serviceFile": "service.js",
   "keys": [
