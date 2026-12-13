@@ -1,6 +1,6 @@
 {
   "name": "siennahome",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "packageType": "app",
   "appName": "Sienna Home",
   "description": "Personal US English home screen for Samsung Tizen TVs, based on FrameHome.",
